@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Flask Login{% endblock %}</title>
+  <style>
+    :root { --accent: #4f46e5; --error: #dc2626; --ok: #16a34a; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0; background: #f3f4f6; color: #111827;
+    }
+    nav {
+      display: flex; gap: 1rem; align-items: center;
+      padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #e5e7eb;
+    }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav .spacer { flex: 1; }
+    nav form { margin: 0; }
+    main { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+    .card {
+      background: #fff; padding: 2rem; border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.1);
+    }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    label { display: block; margin: 1rem 0 .25rem; font-weight: 600; font-size: .9rem; }
+    input[type=email], input[type=password] {
+      width: 100%; padding: .6rem .75rem; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 1rem;
+    }
+    button {
+      margin-top: 1.5rem; width: 100%; padding: .65rem;
+      background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    button:hover { filter: brightness(.95); }
+    nav button { width: auto; margin: 0; padding: .4rem .8rem; font-size: .85rem; }
+    .flashes { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .flashes li { padding: .6rem .9rem; border-radius: 8px; margin-bottom: .5rem; font-size: .9rem; }
+    .flashes .error { background: #fee2e2; color: var(--error); }
+    .flashes .success { background: #dcfce7; color: var(--ok); }
+    .muted { color: #6b7280; font-size: .9rem; }
+    a.link { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">🔐 Flask Login</a>
+    <span class="spacer"></span>
+    {% if g.user %}
+      <span class="muted">{{ g.user['email'] }}</span>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <form action="{{ url_for('logout') }}" method="post">
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Home · Flask Login{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1>Welcome</h1>
+    {% if g.user %}
+      <p>You are logged in as <strong>{{ g.user['email'] }}</strong>.</p>
+      <p><a class="link" href="{{ url_for('dashboard') }}">Go to your dashboard →</a></p>
+    {% else %}
+      <p class="muted">A small demo of email + password authentication.</p>
+      <p>
+        <a class="link" href="{{ url_for('login') }}">Log in</a>
+        or
+        <a class="link" href="{{ url_for('register') }}">create an account</a>.
+      </p>
+    {% endif %}
+  </div>
+{% endblock %}
